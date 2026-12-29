@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Fullstack Quiz | Project 05</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="sunita-quiz-shell">
+    <!-- Header -->
+    <header class="sunita-quiz-header">
+      <div>
+        <span class="sunita-quiz-tag">InternCircle • Project 05</span>
+        <h1 class="sunita-quiz-title">Interactive Dev Quiz</h1>
+      </div>
+      <div class="sunita-quiz-header-stats">
+        <div class="sunita-quiz-chip">
+          Answered: <strong id="header-answered">0 / 10</strong>
+        </div>
+        <div class="sunita-quiz-chip">
+          Best Score: <strong id="best-score">0 / 10</strong>
+        </div>
+        <button type="button" id="reset-btn" class="sunita-quiz-btn sunita-quiz-btn-outline">
+          Reset
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Card -->
+    <main class="sunita-quiz-card">
+      <!-- Top Progress Bar -->
+      <div class="sunita-quiz-progress-row">
+        <span id="question-counter">Question 1 of 10</span>
+        <span id="answered-counter">0 / 10 answered</span>
+      </div>
+      <div class="sunita-quiz-track">
+        <div id="progress-fill" class="sunita-quiz-fill"></div>
+      </div>
+
+      <!-- Dynamic Question Area -->
+      <section id="quiz-stage" class="sunita-quiz-stage" aria-live="polite"></section>
+
+      <!-- Question Number Navigator -->
+      <div id="question-dots" class="sunita-quiz-dots" aria-label="Jump to question"></div>
+
+      <!-- Controls -->
+      <footer class="sunita-quiz-footer">
+        <button type="button" id="prev-btn" class="sunita-quiz-btn sunita-quiz-btn-soft">
+          ← Previous
+        </button>
+        <div class="sunita-quiz-footer-right">
+          <button type="button" id="next-btn" class="sunita-quiz-btn sunita-quiz-btn-primary">
+            Next Question →
+          </button>
+          <button type="button" id="submit-btn" class="sunita-quiz-btn sunita-quiz-btn-success" hidden>
+            Submit Quiz & View Score
+          </button>
+        </div>
+      </footer>
+    </main>
+
+    <p class="sunita-quiz-footnote">
+      Your selected answers are saved automatically in your browser (<code>localStorage</code>). Correct answers are revealed only after submission.
+    </p>
+  </div>
+
+  <!-- Summary Modal (<dialog> per Project 05 guide) -->
+  <dialog id="result-modal" class="sunita-quiz-modal">
+    <div class="sunita-quiz-modal-head">
+      <div>
+        <span class="sunita-quiz-tag">Demo Result Preview</span>
+        <h2>Quiz Summary</h2>
+      </div>
+      <button type="button" id="close-modal-btn" class="sunita-quiz-close" aria-label="Close">
+        &times;
+      </button>
+    </div>
+
+    <div class="sunita-quiz-summary-grid">
+      <div class="sunita-quiz-summary-box">
+        <span>Total Score</span>
+        <strong id="final-score">0 / 10</strong>
+      </div>
+      <div class="sunita-quiz-summary-box">
+        <span>Accuracy</span>
+        <strong id="final-accuracy">0%</strong>
+      </div>
+      <div class="sunita-quiz-summary-box">
+        <span>Status</span>
+        <strong id="final-status">Pass</strong>
+      </div>
+    </div>
+
+    <div class="sunita-quiz-table-wrap">
+      <table class="sunita-quiz-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Question</th>
+            <th>Your Answer</th>
+            <th>Result</th>
+          </tr>
+        </thead>
+        <tbody id="review-tbody"></tbody>
+      </table>
+    </div>
+
+    <p class="sunita-quiz-demo-note">
+      This is a frontend demonstration summary generated from your local quiz state. No payment or server submission is involved.
+    </p>
+
+    <div class="sunita-quiz-modal-actions">
+      <button type="button" id="retake-btn" class="sunita-quiz-btn sunita-quiz-btn-primary">
+        Retake Quiz
+      </button>
+      <button type="button" id="keep-review-btn" class="sunita-quiz-btn sunita-quiz-btn-soft">
+        Close
+      </button>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
